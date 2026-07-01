@@ -145,17 +145,17 @@
 
   /* Card fan for picking */
   .pick-area {
-    display: flex; flex-wrap: wrap; justify-content:center; gap: 10px;
+    display: flex; flex-wrap: wrap; justify-content:center; gap: 7px;
     max-width: 460px;
   }
   .pick-card {
-    width: 56px; height: 84px;
+    width: 42px; height: 63px;
     background: linear-gradient(135deg, var(--card-back), #2a1850);
     border: 1.5px solid var(--gold);
-    border-radius: 8px;
+    border-radius: 7px;
     cursor: pointer;
     display:flex; align-items:center; justify-content:center;
-    font-size: 18px;
+    font-size: 14px;
     box-shadow: 0 4px 14px rgba(0,0,0,0.4);
     transition: transform .15s;
     position: relative;
@@ -413,10 +413,9 @@ function showPickScreen(){
 
   const area = document.getElementById('pickArea');
   area.innerHTML = '';
-  // show a subset fan of deck (e.g. 22 cards) to keep UI manageable but random enough
-  const fanSize = 22;
+  // show the full 78-card shuffled deck so every card is a real possibility
   const fanIndices = [];
-  for (let i=0;i<fanSize;i++) fanIndices.push(i);
+  for (let i=0;i<shuffledDeckOrder.length;i++) fanIndices.push(i);
 
   fanIndices.forEach(i=>{
     const div = document.createElement('div');
